@@ -1,0 +1,5 @@
+# Bases de datos locales
+hydradb.json
+
+# Archivos compilados automáticos de Python
+__pycache__/
