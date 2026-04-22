@@ -3,3 +3,6 @@ hydradb.json
 
 # Archivos compilados automáticos de Python
 __pycache__/
+
+# Documentación interna (Privada)
+bitacora_conocimiento.md
