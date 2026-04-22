@@ -7,7 +7,7 @@ La construcción de HydraKV está planificada en los siguientes hitos de ingenie
 - [x] **Fase 1:** Motor central en Memoria y Estructuras de Datos (O(1)).
 - [x] **Fase 2:** Persistencia de Datos y Serialización en Disco (JSON).
 - [x] **Fase 3:** Refactorización, Modularidad y Separación de Intereses.
-- [ ] **Fase 4:** Seguridad Transaccional y Concurrencia (Multi-hilos).
+- [x] **Fase 4:** Seguridad Transaccional y Concurrencia (Multi-hilos).
 - [ ] **Fase 5:** Arquitectura Cliente-Servidor (Interfaz de Red/TCP/API).
 
 ---
@@ -43,7 +43,7 @@ La construcción de HydraKV está planificada en los siguientes hitos de ingenie
 
 **2. Serialización con JSON (JavaScript Object Notation):**
 - Usamos `json.dump()` para "traducir" (serializar) nuestro diccionario en ejecución a formato de texto estructurado universal, guardándolo en `hydradb.json`.
-- Usamos `json.load()` para hacer ingeniería inversa y deserializar el texto de vuelta al compilador de Python de forma nativa al arrancar nuestro motor desde tu `__init__`.
+- Usamos `json.load()` para hacer ingeniería inversa y deserializar el texto de vuelta al compilador de Python de forma nativa al arrancar nuestro motor desde `__init__`.
 
 **3. Arquitectura Eficiente de Entrada/Salida (I/O I/O):**
 - Aprendimos la regla de oro: Leer y escribir en el disco físico de tu PC es inmensamente más lento que interactuar con la memoria RAM.
@@ -70,6 +70,25 @@ La construcción de HydraKV está planificada en los siguientes hitos de ingenie
 
 **3. Eliminación de Código Espagueti:**
 - Esta Separación de Intereses (Separation of Concerns) blinda nuestro proyecto para el futuro. Si el día de mañana queremos añadir encriptación, compresión zip o cambiar la persistencia SQLite, solo operaremos `storage.py` manteniendo nuestro `core.py` sin riesgo de colapso.
+
+---
+
+## Fase 4: Seguridad Transaccional y Concurrencia
+**Estado:** *Completado*
+
+### Conceptos Aplicados y Lecciones Aprendidas:
+
+**1. Identificación de Condiciones de Carrera (Race Conditions):**
+- Comprendimos el riesgo crítico de la concurrencia: Si múltiples usuarios (hilos) intentan leer y escribir en `hydradb.json` en el mismo milisegundo, el archivo se sobreescribe y los datos se corrompen o se pierden para siempre.
+
+**2. Exclusión Mutua (Locks / Candados):**
+- Implementamos la clase `Lock` nativa de la librería `threading` de Python.
+- Creamos un "candado" a nivel de instancia (`self.candado = Lock()`) en nuestro módulo especialista en almacenamiento.
+- Al envolver la escritura física con la directiva `with self.candado:`, le indicamos a Python que garantice un control de tráfico: nadie más puede escribir en el disco hasta que el hilo actual termine su trabajo y suelte la llave.
+
+**3. Análisis de Cuellos de Botella (I/O Bottleneck):**
+- Dedujimos un principio fundamental de la escalabilidad: Aunque el candado asegura la integridad de los datos, genera una "fila de espera" dictada por la velocidad del disco físico (milisegundos).
+- Esto nos proporcionó la base teórica para comprender cómo arquitecturas colosales (como Redis) logran esquivar este cuello de botella aplicando "Snapshotting" (tomas de estado en memoria pura y volcados asíncronos en segundo plano).
 
 ---
 *Nota de la arquitectura: Este archivo será actualizado continuamente a medida que resolvamos los problemas técnicos del proyecto.*
