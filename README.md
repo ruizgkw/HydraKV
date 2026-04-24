@@ -38,7 +38,7 @@ db.delete("usuario_001")
 - [x] **Fase 2:** Persistencia de Datos y Serialización en Disco (JSON).
 - [x] **Fase 3:** Refactorización, Modularidad y Separación de Intereses.
 - [x] **Fase 4:** Seguridad Transaccional y Concurrencia (Multi-hilos).
-- [ ] **Fase 5:** Arquitectura Cliente-Servidor (Interfaz de Red/TCP/API).
+- [x] **Fase 5:** Arquitectura Cliente-Servidor (Interfaz de Red/TCP/API).
 
 ---
 *Desarrollado y mantenido con estándares de ingeniería de software Backend.*
